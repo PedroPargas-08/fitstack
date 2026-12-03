@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#101815" />
+<title>Seus apps</title>
+<style>/* Design tokens compartilhados — CalisTrack + NutriStock (v1.1).
+   Alterar um valor aqui atualiza os dois aplicativos. */
+:root {
+  /* Cores base (especificação) */
+  --color-background: #101815;
+  --color-surface: #1c2722;
+  --color-primary: #b9f56a;
+  --color-text: #f4f7f5;
+  --color-muted: #9cafa4;
+  --color-danger: #ef6464;
+
+  /* Derivados */
+  --color-on-primary: #101815;
+  --color-on-danger: #101815;
+  --color-surface-2: #24332c;
+  --color-border: #34463d;
+  --color-primary-soft: rgba(185, 245, 106, 0.14);
+  --color-danger-soft: rgba(239, 100, 100, 0.14);
+  --color-focus: #b9f56a;
+  --color-chart-2: #f4f7f5;
+
+  /* Tipografia */
+  --font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-title: 600 24px/1.25 var(--font-family);
+  --font-subtitle: 600 18px/1.3 var(--font-family);
+  --font-body: 400 16px/1.5 var(--font-family);
+  --font-caption: 400 13px/1.4 var(--font-family);
+  --font-caption-strong: 600 13px/1.4 var(--font-family);
+
+  /* Espaçamento (múltiplos de 4 px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --margin-mobile: 16px;
+
+  /* Geometria */
+  --radius-card: 16px;
+  --radius-button: 12px;
+  --radius-pill: 999px;
+  --button-height: 48px;
+  --touch-min: 44px;
+  --icon-size: 24px;
+  --icon-stroke: 2;
+
+  /* Layout */
+  --header-height: 60px;
+  --bottomnav-height: 64px;
+  --sidebar-width: 240px;
+  --content-max: 720px;
+
+  /* Movimento */
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+  }
+}
+
+*{box-sizing:border-box}body{margin:0;background:var(--color-background);color:var(--color-text);font:var(--font-body);padding:var(--space-6) var(--margin-mobile)}
+main{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:var(--space-4)}
+h1{font:var(--font-title);margin:0}p,small{color:var(--color-muted)}
+.app{display:flex;gap:var(--space-4);align-items:center;padding:var(--space-4);background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-card);color:inherit;text-decoration:none;min-height:88px}
+.app strong{display:block;font:var(--font-subtitle)}.app:focus-visible{outline:2px solid var(--color-focus)}
+ol{color:var(--color-muted);padding-left:20px;margin:0}li{margin-bottom:6px}
+</style></head><body><main>
+<h1>Seus apps</h1>
+<p>Abra cada um e instale no celular.</p>
+
+  <a class="app" href="./calistrack/">
+    <img src="./calistrack.svg" width="56" height="56" alt="" />
+    <span><strong>CalisTrack</strong><small>Treinos de calistenia</small></span>
+  </a>
+
+  <a class="app" href="./nutristock/">
+    <img src="./nutristock.svg" width="56" height="56" alt="" />
+    <span><strong>NutriStock</strong><small>Geladeira, receitas e diário</small></span>
+  </a>
+
+  <a class="app" href="./linguatrack/">
+    <img src="./linguatrack.svg" width="56" height="56" alt="" />
+    <span><strong>LinguaTrack</strong><small>Inglês e russo</small></span>
+  </a>
+<p><strong style="color:var(--color-text)">Como instalar no Android (Chrome):</strong></p>
+<ol><li>Toque no app acima para abrir.</li><li>Toque em ⋮ (canto superior direito) → <strong>Instalar app</strong> (ou “Adicionar à tela inicial”).</li><li>Pronto: ícone na tela inicial, abre em tela cheia e funciona offline.</li></ol>
+<p>Seus dados ficam salvos apenas no celular. Use “Exportar backup” no Perfil de cada app.</p>
+</main></body></html>
