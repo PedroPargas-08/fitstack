@@ -428,6 +428,21 @@ export function exportCsv(data: AppData, from: string, to: string): string {
   return [head.join(','), ...rows].join('\n');
 }
 
+export function exportMarkdown(data: AppData, from: string, to: string): string {
+  const meals = mealsBetween(data, from, to);
+  const days = [...new Set(meals.map((m) => m.data))];
+  const out = [`# NutriStock — diário alimentar`, `Período: ${from} a ${to}`, ''];
+  for (const d of days) {
+    const t = dayTotals(data, d);
+    out.push(`## ${d}`, `Total: ${t.kcal} kcal · proteína ${t.proteina} g · carboidrato ${t.carboidrato} g · gordura ${t.gordura} g${t.incompleto ? ' (dados incompletos)' : ''}`);
+    for (const m of meals.filter((x) => x.data === d))
+      out.push(`- ${m.hora} ${m.nome} (${m.porcoes} porção(ões)${m.gramas ? `, ${m.gramas} g` : ''}): ${m.nutri.kcal} kcal, ${m.nutri.proteina} g proteína${m.faltantes.length ? ` — sem dados: ${m.faltantes.join(', ')}` : ''}`);
+    out.push('');
+  }
+  out.push('Valores estimados a partir de tabelas de referência; não substituem avaliação profissional.');
+  return out.join('\n');
+}
+
 export function exportJson(data: AppData, from: string, to: string) {
   const meals = mealsBetween(data, from, to);
   const days = [...new Set(meals.map((m) => m.data))];

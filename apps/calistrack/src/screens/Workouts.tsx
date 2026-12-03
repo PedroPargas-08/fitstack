@@ -15,7 +15,7 @@ import {
 import { suggestProgression } from '../domain/progression';
 import type { Fase, PlanDay, Prescription } from '../domain/types';
 
-export function Workouts({ onStart }: { onStart: () => void }) {
+export function Workouts({ onStart, onLibrary }: { onStart: () => void; onLibrary: () => void }) {
   const { data, act } = useStore();
   const [view, setView] = useState<Fase>(data.settings.programa);
   const [editing, setEditing] = useState<PlanDay | null>(null);
@@ -32,7 +32,12 @@ export function Workouts({ onStart }: { onStart: () => void }) {
 
   return (
     <div className="stack">
-      <h1 className="t-title">Treinos</h1>
+      <div className="row-between">
+        <h1 className="t-title">Treinos</h1>
+        <Button variant="secondary" size="sm" icon="book" onClick={onLibrary}>
+          Exercícios
+        </Button>
+      </div>
       <Segmented
         label="Programa"
         value={view}

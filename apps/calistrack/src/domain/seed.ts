@@ -158,17 +158,22 @@ export function seedPlans(now: string): Plan[] {
 
 export function seedData(now = new Date().toISOString()): AppData {
   return {
-    schema: 1,
+    schema: 2,
     exercises: seedExercises,
     plans: seedPlans(now),
     sessions: [],
     measurements: [],
+    weighIns: [],
+    checkins: [],
+    photos: [],
     settings: {
       diasTreino: [1, 3, 5],
       programa: 'adaptacao',
       semanaAdaptacao: 'adapt-s1',
-      alturaCm: null,
-      objetivo: 'Ganho de força e massa muscular',
+      alturaCm: 175,
+      pesoInicialKg: 56,
+      frequenciaSemanal: 3,
+      objetivo: 'Desenvolvimento muscular',
     },
     activeSessionId: null,
   };

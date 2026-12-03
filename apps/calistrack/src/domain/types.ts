@@ -100,13 +100,47 @@ export interface Session {
   restEndsAt: number | null;
 }
 
+/** Medidas opcionais (preferencialmente mensais). pesoKg é legado da v1.1. */
 export interface Measurement {
   id: string;
   data: string;
   pesoKg: number | null;
+  peitoralCm?: number | null;
   cinturaCm: number | null;
   bracoCm: number | null;
+  coxaCm?: number | null;
   notas: string;
+}
+
+export interface WeighIn {
+  id: string;
+  data: string;
+  pesoKg: number;
+}
+
+/** Ficha semanal: uma por semana (segunda-feira como início). Escalas 1–5; dor 0–10. */
+export interface WeeklyCheckin {
+  weekStart: string;
+  sonoHoras: number | null;
+  sonoQualidade: number | null;
+  energia: number | null;
+  recuperacao: number | null;
+  dorNivel: number | null;
+  dorLocal: string;
+  dorObs: string;
+  tontura: boolean;
+  dificuldades: string;
+  notas: string;
+  atualizadoEm: string;
+}
+
+export type PhotoAngle = 'frente' | 'costas' | 'perfil';
+
+/** Metadados; a imagem fica só no IndexedDB do aparelho e nunca é exportada nem enviada. */
+export interface ProgressPhoto {
+  id: string;
+  data: string;
+  angulo: PhotoAngle;
 }
 
 export interface Settings {
@@ -116,15 +150,20 @@ export interface Settings {
   /** dayId da semana de adaptação atual */
   semanaAdaptacao: string;
   alturaCm: number | null;
+  pesoInicialKg: number | null;
+  frequenciaSemanal: number;
   objetivo: string;
 }
 
 export interface AppData {
-  schema: 1;
+  schema: 2;
   exercises: Exercise[];
   plans: Plan[];
   sessions: Session[];
   measurements: Measurement[];
+  weighIns: WeighIn[];
+  checkins: WeeklyCheckin[];
+  photos: ProgressPhoto[];
   settings: Settings;
   activeSessionId: string | null;
 }

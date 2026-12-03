@@ -12,6 +12,7 @@ import {
   addDays,
   copyText,
   downloadFile,
+  downloadPdf,
   fmtDate,
   fmtShort,
   isoDate,
@@ -204,6 +205,12 @@ function Export() {
         <Button variant="secondary" icon="download" onClick={() => downloadFile(`${name}.json`, JSON.stringify(report.json, null, 2), 'application/json')}>
           Baixar .json
         </Button>
+        <Button variant="secondary" icon="file" onClick={() => downloadPdf(`${name}.pdf`, report.markdown)}>
+          Baixar PDF
+        </Button>
+        <Button variant="secondary" icon="download" onClick={() => downloadFile(`${name}.csv`, sessionsCsv(report.json), 'text/csv')}>
+          Baixar .csv
+        </Button>
       </div>
       <Card title="Prévia">
         <pre className="pre">{report.markdown}</pre>
@@ -211,4 +218,18 @@ function Export() {
       <p className="t-caption">O envio ao ChatGPT é manual: copie e cole na conversa.</p>
     </div>
   );
+}
+
+/** Uma linha por série registrada (inclui puladas, identificadas pelo status). */
+function sessionsCsv(json: object): string {
+  const j = json as { sessoes: { data: string; treino: string; status: string; exercicios: { nome: string; variante: string; unidade: string; series: { ordem: number; lado: string | null; status: string; reps: number | null; segundos: number | null; cargaKg: number | null; rir: number | null; dor: boolean }[] }[] }[] };
+  const esc = (v: unknown) => {
+    const s = v === null || v === undefined ? '' : String(v);
+    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  const rows = [['data', 'treino', 'status_sessao', 'exercicio', 'variante', 'serie', 'lado', 'status_serie', 'reps', 'segundos', 'carga_kg', 'rir', 'dor']];
+  for (const s of j.sessoes)
+    for (const e of s.exercicios)
+      for (const x of e.series) rows.push([s.data, s.treino, s.status, e.nome, e.variante, String(x.ordem), x.lado ?? '', x.status, x.reps === null ? '' : String(x.reps), x.segundos === null ? '' : String(x.segundos), x.cargaKg === null ? '' : String(x.cargaKg), x.rir === null ? '' : String(x.rir), x.dor ? 'sim' : 'não']);
+  return rows.map((r) => r.map(esc).join(',')).join('\n');
 }

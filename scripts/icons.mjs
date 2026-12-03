@@ -6,6 +6,7 @@ const LIME = '#B9F56A';
 const DARK = '#101815';
 const glyph = {
   calistrack: '<rect x="5" y="8" width="5" height="16" rx="2"/><rect x="22" y="8" width="5" height="16" rx="2"/><path d="M10 16h12"/>',
+  linguatrack: '<path transform="translate(4 4)" d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/>',
   nutristock: '<rect x="9" y="5" width="14" height="22" rx="3"/><path d="M9 13h14M13 17v4"/>',
 };
 const svg = (app, { mono = false, maskable = false } = {}) => {

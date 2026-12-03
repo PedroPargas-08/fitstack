@@ -5,14 +5,21 @@
   "scripts": {
     "dev:calis": "vite apps/calistrack",
     "dev:nutri": "vite apps/nutristock",
+    "dev:lingua": "vite apps/linguatrack",
     "icons": "node scripts/icons.mjs",
-    "build": "node scripts/icons.mjs && vite build apps/calistrack && vite build apps/nutristock && node scripts/build-index.mjs",
+    "build": "node scripts/icons.mjs && vite build apps/calistrack && vite build apps/nutristock && vite build apps/linguatrack && node scripts/build-index.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {
+    "@fontsource/inter": "^5.3.0",
+    "@zxing/browser": "^0.2.1",
+    "idb-keyval": "^6.3.0",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^1.87.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "ts-fsrs": "^6.0.1"
   },
   "devDependencies": {
     "@types/react": "^19.3.3",

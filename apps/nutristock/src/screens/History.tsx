@@ -11,6 +11,7 @@ import {
   Select,
   addDays,
   downloadFile,
+  downloadPdf,
   fmtDate,
   fmtNum,
   fmtShort,
@@ -19,7 +20,7 @@ import {
   uid,
 } from '@ui';
 import { useStore } from '../store';
-import { dayTotals, deleteMeal, exportCsv, exportJson, logFood, mealsBetween } from '../domain/logic';
+import { dayTotals, deleteMeal, exportCsv, exportJson, exportMarkdown, logFood, mealsBetween } from '../domain/logic';
 import { foodOptions } from './StockModals';
 
 export function History() {
@@ -183,6 +184,9 @@ function Export() {
       </Button>
       <Button variant="secondary" icon="download" disabled={n === 0} onClick={() => downloadFile(`${name}.json`, JSON.stringify(exportJson(data, from, to), null, 2), 'application/json')}>
         Baixar JSON
+      </Button>
+      <Button variant="secondary" icon="file" disabled={n === 0} onClick={() => downloadPdf(`${name}.pdf`, exportMarkdown(data, from, to))}>
+        Baixar PDF
       </Button>
     </div>
   );

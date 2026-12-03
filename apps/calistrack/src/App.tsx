@@ -6,20 +6,21 @@ import { Workouts } from './screens/Workouts';
 import { Exercises } from './screens/Exercises';
 import { History } from './screens/History';
 import { Profile } from './screens/Profile';
+import { Evolution } from './screens/Evolution';
 import { SessionScreen } from './screens/Session';
 
-export type Tab = 'inicio' | 'treinos' | 'exercicios' | 'historico' | 'perfil';
-type Route = Tab | 'sessao';
+export type Tab = 'inicio' | 'treinos' | 'historico' | 'evolucao' | 'perfil';
+type Route = Tab | 'exercicios' | 'sessao';
 
 const nav: NavItem<Tab>[] = [
   { id: 'inicio', label: 'Início', icon: 'home' },
   { id: 'treinos', label: 'Treinos', icon: 'dumbbell' },
-  { id: 'exercicios', label: 'Exercícios', icon: 'book' },
   { id: 'historico', label: 'Histórico', icon: 'history' },
+  { id: 'evolucao', label: 'Evolução', icon: 'trending' },
   { id: 'perfil', label: 'Perfil', icon: 'user' },
 ];
 
-const routes: Route[] = ['inicio', 'treinos', 'exercicios', 'historico', 'perfil', 'sessao'];
+const routes: Route[] = ['inicio', 'treinos', 'exercicios', 'historico', 'evolucao', 'perfil', 'sessao'];
 const readHash = (): Route => {
   const h = location.hash.replace('#/', '') as Route;
   return routes.includes(h) ? h : 'inicio';
@@ -41,7 +42,7 @@ export function App() {
   if (route === 'sessao' && data.activeSessionId) {
     return <SessionScreen onExit={() => go('inicio')} />;
   }
-  const tab: Tab = route === 'sessao' ? 'inicio' : route;
+  const tab: Tab = route === 'sessao' ? 'inicio' : route === 'exercicios' ? 'treinos' : route;
 
   return (
     <AppShell
@@ -61,8 +62,16 @@ export function App() {
       }
     >
       {tab === 'inicio' && <Home onStart={() => go('sessao')} onNavigate={go} />}
-      {tab === 'treinos' && <Workouts onStart={() => go('sessao')} />}
-      {tab === 'exercicios' && <Exercises />}
+      {route === 'treinos' && <Workouts onStart={() => go('sessao')} onLibrary={() => go('exercicios')} />}
+      {route === 'exercicios' && (
+        <div className="stack">
+          <Button variant="ghost" icon="chevronLeft" onClick={() => go('treinos')} style={{ alignSelf: 'flex-start' }}>
+            Treinos
+          </Button>
+          <Exercises />
+        </div>
+      )}
+      {tab === 'evolucao' && <Evolution />}
       {tab === 'historico' && <History />}
       {tab === 'perfil' && <Profile />}
     </AppShell>

@@ -162,7 +162,7 @@ export function Home({ onStart, onNavigate }: { onStart: () => void; onNavigate:
         </Card>
       )}
 
-      <Card title="Evolução" action={<Button variant="ghost" size="sm" onClick={() => onNavigate('historico')}>Ver mais</Button>}>
+      <Card title="Evolução" action={<Button variant="ghost" size="sm" onClick={() => onNavigate('evolucao')}>Ver evolução</Button>}>
         <Chart title="Sessões concluídas por semana" kind="bar" unit="sessões" series={[{ label: 'Concluídas por semana', points: weeks }]} />
       </Card>
 

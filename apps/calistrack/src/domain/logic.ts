@@ -313,8 +313,19 @@ export function metaLabel(meta: { series: number; min: number; max: number }, un
   return `${meta.series}×${r}${unidade === 'segundos' ? 's' : ''}${unilateral ? ' por lado' : ''}`;
 }
 
+/** Aceita dados da v1.1 (schema 1) e migra para a v1.2 sem perder histórico. */
 export function migrate(raw: unknown): AppData {
-  const d = raw as AppData;
-  if (!d || d.schema !== 1 || !Array.isArray(d.sessions)) throw new Error('Arquivo inválido');
-  return d;
+  const d = raw as Omit<AppData, 'schema'> & { schema: number };
+  if (!d || (d.schema !== 1 && d.schema !== 2) || !Array.isArray(d.sessions)) throw new Error('Arquivo inválido');
+  if (d.schema === 1) {
+    const legacy = d.measurements ?? [];
+    d.weighIns = legacy.filter((m) => m.pesoKg !== null).map((m) => ({ id: `w-${m.id}`, data: m.data, pesoKg: m.pesoKg! }));
+    d.measurements = legacy.map((m) => ({ ...m, pesoKg: null }));
+    d.checkins = [];
+    d.photos = [];
+    d.settings.pesoInicialKg ??= null;
+    d.settings.frequenciaSemanal ??= d.settings.diasTreino.length || 3;
+    d.schema = 2;
+  }
+  return d as AppData;
 }

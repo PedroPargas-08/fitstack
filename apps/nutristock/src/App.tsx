@@ -24,7 +24,7 @@ const readHash = (): Tab => {
 
 export function App() {
   const [tab, setTab] = useState<Tab>(readHash);
-  const [adding, setAdding] = useState(false);
+  const [adding, setAdding] = useState<false | 'manual' | 'scan'>(false);
   useEffect(() => {
     const on = () => setTab(readHash());
     window.addEventListener('hashchange', on);
@@ -43,12 +43,12 @@ export function App() {
       onNavigate={go}
       headerRight={<Button variant="ghost" icon="user" aria-label="Perfil" onClick={() => go('perfil')} />}
     >
-      {tab === 'inicio' && <Home onNavigate={go} onAdd={() => setAdding(true)} />}
-      {tab === 'estoque' && <Stock onAdd={() => setAdding(true)} />}
+      {tab === 'inicio' && <Home onNavigate={go} onAdd={() => setAdding('manual')} onScan={() => setAdding('scan')} />}
+      {tab === 'estoque' && <Stock onAdd={() => setAdding('manual')} />}
       {tab === 'receitas' && <Recipes />}
       {tab === 'historico' && <History />}
       {tab === 'perfil' && <Profile />}
-      {adding && <FoodStockModal onClose={() => setAdding(false)} />}
+      {adding && <FoodStockModal scan={adding === 'scan'} onClose={() => setAdding(false)} />}
     </AppShell>
   );
 }

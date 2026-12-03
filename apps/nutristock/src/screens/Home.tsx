@@ -4,7 +4,7 @@ import { dayTotals, daysToExpiry, fmtQty, foodById, foodLabel, isExpired, rankRe
 import type { Tab } from '../App';
 import { ExpiryBadge } from './Stock';
 
-export function Home({ onNavigate, onAdd }: { onNavigate: (t: Tab) => void; onAdd: () => void }) {
+export function Home({ onNavigate, onAdd, onScan }: { onNavigate: (t: Tab) => void; onAdd: () => void; onScan: () => void }) {
   const { data } = useStore();
   const today = isoDate();
   const tot = dayTotals(data, today);
@@ -49,11 +49,11 @@ export function Home({ onNavigate, onAdd }: { onNavigate: (t: Tab) => void; onAd
       <Button block icon="plus" onClick={onAdd}>
         Adicionar alimento
       </Button>
-      <Button block variant="secondary" icon="camera" disabled aria-describedby="foto-v2">
-        Ler geladeira por foto
+      <Button block variant="secondary" icon="barcode" onClick={onScan}>
+        Ler código de barras
       </Button>
-      <p id="foto-v2" className="t-caption" style={{ marginTop: -8 }}>
-        Leitura por foto com IA chega na versão 2 — por enquanto, cadastro manual.
+      <p className="t-caption" style={{ marginTop: -8 }}>
+        Busca o produto no Open Food Facts; você confere com o rótulo antes de salvar. A leitura de rótulo por foto (Gemini) chega na próxima etapa, quando o servidor estiver configurado.
       </p>
 
       {expiring.length > 0 && (

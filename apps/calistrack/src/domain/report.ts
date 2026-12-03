@@ -18,7 +18,7 @@ export function buildReport(data: AppData, from: string, to: string): Report {
       return d >= from && d <= to;
     })
     .sort((a, b) => (a.inicio < b.inicio ? -1 : 1));
-  const pesos = data.measurements.filter((m) => m.data >= from && m.data <= to && m.pesoKg !== null).map((m) => m.pesoKg!);
+  const pesos = data.weighIns.filter((w) => w.data >= from && w.data <= to).map((w) => w.pesoKg);
   const pesoMedio = pesos.length ? Math.round((pesos.reduce((a, b) => a + b, 0) / pesos.length) * 10) / 10 : null;
   const previstas = plannedSessionsBetween(data, from, to);
   const concluidas = sessions.filter((s) => s.status === 'concluida').length;

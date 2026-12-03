@@ -1,5 +1,7 @@
-import { useState } from 'react';
-import { Alert, Button, Input, Modal, Select, parseNum, uid } from '@ui';
+import { useCallback, useState } from 'react';
+import { Alert, Button, Input, Modal, Select, parseNum, uid, useToast } from '@ui';
+import { lookupBarcode } from '../off';
+import { Scanner } from './Scanner';
 import { useStore } from '../store';
 import { UNIDADES, addStock, clone, consumeStock, editStock, fmtQty, foodById, foodLabel, removeStock } from '../domain/logic';
 import type { Food, StockItem, Unidade } from '../domain/types';
@@ -22,8 +24,40 @@ export function foodOptions(foods: Food[]) {
 }
 
 /** Adicionar alimento ao estoque (ação principal do app). */
-export function FoodStockModal({ onClose, initialFoodId }: { onClose: () => void; initialFoodId?: string }) {
+export function FoodStockModal({ onClose, initialFoodId, scan = false }: { onClose: () => void; initialFoodId?: string; scan?: boolean }) {
   const { data, act } = useStore();
+  const toast = useToast();
+  const [scanning, setScanning] = useState(scan);
+  const [looking, setLooking] = useState(false);
+  const [prefill, setPrefill] = useState<{ food: Partial<Food>; aviso: string } | null>(null);
+  const onCode = useCallback(
+    async (code: string) => {
+      setScanning(false);
+      const known = data.foods.find((f) => f.codigoBarras === code);
+      if (known) {
+        setFoodId(known.id);
+        toast(`${known.nome} já cadastrado`);
+        return;
+      }
+      setLooking(true);
+      const r = await lookupBarcode(code);
+      setLooking(false);
+      if (r.kind === 'found') {
+        const c = r.candidate;
+        setPrefill({
+          food: { ...c.food, nome: c.marca ? `${c.food.nome} (${c.marca})` : c.food.nome },
+          aviso: `Dados do Open Food Facts${r.cache ? ' (cache)' : ''}. Confira com o rótulo antes de salvar.${c.faltantes.length ? ` Sem dado de: ${c.faltantes.join(', ')}.` : ''}`,
+        });
+        if (c.quantidade) {
+          setQtd(String(c.quantidade.valor).replace('.', ','));
+          setUnidade(c.quantidade.unidade);
+        }
+      } else if (r.kind === 'not-found') {
+        setPrefill({ food: { codigoBarras: code, estado: 'pronto', fonte: 'Rótulo (informado pelo usuário)' }, aviso: 'Produto não encontrado no Open Food Facts. Cadastre com os dados do rótulo.' });
+      } else toast(r.message, 'error');
+    },
+    [data.foods, toast],
+  );
   const [foodId, setFoodId] = useState(initialFoodId ?? '');
   const [qtd, setQtd] = useState('');
   const [unknown, setUnknown] = useState(false);
@@ -40,14 +74,21 @@ export function FoodStockModal({ onClose, initialFoodId }: { onClose: () => void
         ? 'Sem densidade cadastrada: volume não será convertido em gramas.'
         : null;
 
-  if (newFood)
+  if (scanning) return <Scanner onCode={onCode} onClose={() => setScanning(false)} />;
+  if (newFood || prefill)
     return (
       <FoodEditModal
         food={null}
-        onClose={() => setNewFood(false)}
+        initial={prefill?.food}
+        aviso={prefill?.aviso}
+        onClose={() => {
+          setNewFood(false);
+          setPrefill(null);
+        }}
         onSaved={(id) => {
           setFoodId(id);
           setNewFood(false);
+          setPrefill(null);
         }}
       />
     );
@@ -86,9 +127,14 @@ export function FoodStockModal({ onClose, initialFoodId }: { onClose: () => void
         onChange={(e) => setFoodId(e.target.value)}
         options={[{ value: '', label: 'Selecione…' }, ...foodOptions(data.foods)]}
       />
-      <Button variant="ghost" size="sm" icon="plus" onClick={() => setNewFood(true)}>
-        Cadastrar alimento que não está na lista
-      </Button>
+      <div className="grid-2">
+        <Button variant="secondary" size="sm" icon="barcode" loading={looking} onClick={() => setScanning(true)}>
+          Código de barras
+        </Button>
+        <Button variant="ghost" size="sm" icon="plus" onClick={() => setNewFood(true)}>
+          Cadastro manual
+        </Button>
+      </div>
       <div className="grid-2">
         <Input
           label="Quantidade"
@@ -196,7 +242,19 @@ export function StockItemModal({ item, onClose }: { item: StockItem; onClose: ()
 }
 
 /** Cadastro/edição de alimento na tabela nutricional. */
-export function FoodEditModal({ food, onClose, onSaved }: { food: Food | null; onClose: () => void; onSaved?: (id: string) => void }) {
+export function FoodEditModal({
+  food,
+  onClose,
+  onSaved,
+  initial,
+  aviso,
+}: {
+  food: Food | null;
+  onClose: () => void;
+  onSaved?: (id: string) => void;
+  initial?: Partial<Food>;
+  aviso?: string;
+}) {
   const { data, act } = useStore();
   const [f, setF] = useState<Food>(
     food ?? {
@@ -212,6 +270,7 @@ export function FoodEditModal({ food, onClose, onSaved }: { food: Food | null; o
       gramasPorUnidade: null,
       densidade: null,
       precoPorKg: null,
+      ...initial,
     },
   );
   const [raw, setRaw] = useState<Record<string, string>>(() => {
@@ -274,6 +333,8 @@ export function FoodEditModal({ food, onClose, onSaved }: { food: Food | null; o
         </>
       }
     >
+      {aviso && <Alert icon="info">{aviso}</Alert>}
+      {f.codigoBarras && <p className="t-caption">Código de barras: {f.codigoBarras}</p>}
       <Input label="Nome" value={f.nome} onChange={(e) => setF((x) => ({ ...x, nome: e.target.value }))} />
       <div className="grid-2">
         <Select

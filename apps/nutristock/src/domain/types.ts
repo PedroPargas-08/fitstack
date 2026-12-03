@@ -18,6 +18,8 @@ export interface Food {
   densidade: number | null;
   /** Informado pelo usuário; sem ele não há estimativa de custo. */
   precoPorKg: number | null;
+  /** EAN/UPC, quando cadastrado por código de barras. */
+  codigoBarras?: string | null;
 }
 
 export interface StockItem {

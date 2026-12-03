@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, copyFileSync } from 'node:fs';
 const css = readFileSync('packages/design-tokens/tokens.css', 'utf8');
 copyFileSync('apps/calistrack/public/icon.svg', 'dist/calistrack.svg');
 copyFileSync('apps/nutristock/public/icon.svg', 'dist/nutristock.svg');
+copyFileSync('apps/linguatrack/public/icon.svg', 'dist/linguatrack.svg');
 const card = (app, name, desc) => `
   <a class="app" href="./${app}/">
     <img src="./${app}.svg" width="56" height="56" alt="" />
@@ -12,7 +13,7 @@ writeFileSync('dist/index.html', `<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#101815" />
-<title>CalisTrack + NutriStock</title>
+<title>Seus apps</title>
 <style>${css}
 *{box-sizing:border-box}body{margin:0;background:var(--color-background);color:var(--color-text);font:var(--font-body);padding:var(--space-6) var(--margin-mobile)}
 main{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:var(--space-4)}
@@ -25,6 +26,7 @@ ol{color:var(--color-muted);padding-left:20px;margin:0}li{margin-bottom:6px}
 <p>Abra cada um e instale no celular.</p>
 ${card('calistrack', 'CalisTrack', 'Treinos de calistenia')}
 ${card('nutristock', 'NutriStock', 'Geladeira, receitas e diário')}
+${card('linguatrack', 'LinguaTrack', 'Inglês e russo')}
 <p><strong style="color:var(--color-text)">Como instalar no Android (Chrome):</strong></p>
 <ol><li>Toque no app acima para abrir.</li><li>Toque em ⋮ (canto superior direito) → <strong>Instalar app</strong> (ou “Adicionar à tela inicial”).</li><li>Pronto: ícone na tela inicial, abre em tela cheia e funciona offline.</li></ol>
 <p>Seus dados ficam salvos apenas no celular. Use “Exportar backup” no Perfil de cada app.</p>
