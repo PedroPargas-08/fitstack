@@ -1,0 +1,66 @@
+/* Design tokens compartilhados — CalisTrack + NutriStock (v1.1).
+   Alterar um valor aqui atualiza os dois aplicativos. */
+:root {
+  /* Cores base (especificação) */
+  --color-background: #101815;
+  --color-surface: #1c2722;
+  --color-primary: #b9f56a;
+  --color-text: #f4f7f5;
+  --color-muted: #9cafa4;
+  --color-danger: #ef6464;
+
+  /* Derivados */
+  --color-on-primary: #101815;
+  --color-on-danger: #101815;
+  --color-surface-2: #24332c;
+  --color-border: #34463d;
+  --color-primary-soft: rgba(185, 245, 106, 0.14);
+  --color-danger-soft: rgba(239, 100, 100, 0.14);
+  --color-focus: #b9f56a;
+  --color-chart-2: #f4f7f5;
+
+  /* Tipografia */
+  --font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-title: 600 24px/1.25 var(--font-family);
+  --font-subtitle: 600 18px/1.3 var(--font-family);
+  --font-body: 400 16px/1.5 var(--font-family);
+  --font-caption: 400 13px/1.4 var(--font-family);
+  --font-caption-strong: 600 13px/1.4 var(--font-family);
+
+  /* Espaçamento (múltiplos de 4 px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --margin-mobile: 16px;
+
+  /* Geometria */
+  --radius-card: 16px;
+  --radius-button: 12px;
+  --radius-pill: 999px;
+  --button-height: 48px;
+  --touch-min: 44px;
+  --icon-size: 24px;
+  --icon-stroke: 2;
+
+  /* Layout */
+  --header-height: 60px;
+  --bottomnav-height: 64px;
+  --sidebar-width: 240px;
+  --content-max: 720px;
+
+  /* Movimento */
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+  }
+}
